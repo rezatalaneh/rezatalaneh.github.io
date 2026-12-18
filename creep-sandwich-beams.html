@@ -3,625 +3,162 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
   <title>Creep Sandwich Beams | Reza Talaneh</title>
-
+  <meta name="description" content="B.Sc. thesis by Reza Talaneh: Finite element study of creep behavior in composite sandwich beams with orthotropic graphite-epoxy skins and a viscoelastic polymer core under sustained loading using ANSYS." />
+  <link rel="canonical" href="https://rezatalaneh.github.io/creep-sandwich-beams.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Creep Sandwich Beams | Reza Talaneh" />
+  <meta property="og:description" content="Finite Element Study of Creep Behavior under Sustained Loading Using ANSYS." />
+  <meta property="og:url" content="https://rezatalaneh.github.io/creep-sandwich-beams.html" />
+  <meta property="og:image" content="https://rezatalaneh.github.io/beam-creep.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-    integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
-    crossorigin="anonymous" referrerpolicy="no-referrer" />
-
-  <style>
-    :root {
-      --text: #1f1f1f;
-      --muted: #6b7280;
-      --line: #e5e7eb;
-      --blue: #2563eb;
-      --blue-dark: #1d4ed8;
-      --blue-soft: #eff6ff;
-      --bg: #ffffff;
-      --soft: #f8fafc;
-      --max: 1120px;
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="any">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "Time-Dependent Bending Response of a Composite Sandwich Beam with a Viscoelastic Core",
+  "description": "Finite Element Study of Creep Behavior under Sustained Loading Using ANSYS",
+  "datePublished": "2013",
+  "url": "https://rezatalaneh.github.io/creep-sandwich-beams.html",
+  "author": {
+    "@type": "Person",
+    "name": "Reza Talaneh",
+    "jobTitle": "Engineering Manager & Mechanical Engineer",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "ABCHECK CO",
+      "url": "https://abcheck.ir/team/"
     }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html,
-    body {
-      margin: 0;
-      padding: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .page {
-      width: min(var(--max), calc(100% - 48px));
-      margin: 0 auto;
-      padding: 0 0 56px;
-    }
-
-    /* Sticky topbar with glass effect */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      padding: 18px 0;
-      margin-bottom: 58px;
-      background: rgba(255, 255, 255, 0.72);
-      backdrop-filter: blur(14px) saturate(160%);
-      -webkit-backdrop-filter: blur(14px) saturate(160%);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .topbar::before {
-      content: "";
-      position: absolute;
-      left: calc(-1 * (100vw - 100%) / 2);
-      right: calc(-1 * (100vw - 100%) / 2);
-      top: 0;
-      bottom: 0;
-      background: inherit;
-      backdrop-filter: inherit;
-      -webkit-backdrop-filter: inherit;
-      z-index: -1;
-    }
-
-    .brand {
-      font-size: 22px;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      white-space: nowrap;
-    }
-
-    .small {
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.7;
-    }
-
-    .hero {
-      display: grid;
-      grid-template-columns: 320px 1fr;
-      gap: 72px;
-      align-items: start;
-    }
-
-    .profile {
-      text-align: center;
-      position: sticky;
-      top: 82px;
-    }
-
-    .avatar {
-      width: 240px;
-      height: 240px;
-      border-radius: 50%;
-      object-fit: cover;
-      object-position: center 15%;
-      display: block;
-      margin: 0 auto 24px;
-      background: #eef2f7;
-      border: 1px solid var(--line);
-      box-shadow: 0 18px 40px -18px rgba(31, 41, 55, 0.28), 0 2px 8px rgba(31, 41, 55, 0.06);
-    }
-
-    .name {
-      font-size: 38px;
-      line-height: 1.1;
-      margin: 0 0 10px;
-      font-weight: 600;
-      letter-spacing: -0.04em;
-    }
-
-    .title {
-      margin: 0 0 10px;
-      font-size: 20px;
-      color: var(--muted);
-      font-weight: 400;
-    }
-
-    .meta {
-      display: grid;
-      gap: 12px;
-      margin: 18px 0 22px;
-      color: var(--muted);
-      font-size: 15px;
-      text-align: left;
-    }
-
-    .meta div {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .meta i {
-      width: 18px;
-      text-align: center;
-      color: var(--blue);
-      font-size: 14px;
-      flex-shrink: 0;
-    }
-
-    .meta a {
-      color: inherit;
-      word-break: break-word;
-      transition: color .15s ease;
-    }
-
-    .meta a:hover {
-      color: var(--blue);
-    }
-
-    .actions {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-top: 16px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      min-height: 42px;
-      padding: 0 16px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: #fff;
-      color: var(--text);
-      font-size: 14px;
-      font-weight: 500;
-      transition: border-color .15s ease, color .15s ease, background .15s ease, transform .15s ease;
-    }
-
-    .btn:hover {
-      border-color: #cbd5e1;
-      background: var(--soft);
-      transform: translateY(-1px);
-    }
-
-    .btn.primary {
-      background: var(--blue);
-      color: #fff;
-      border-color: var(--blue);
-    }
-
-    .btn.primary:hover {
-      background: var(--blue-dark);
-      border-color: var(--blue-dark);
-    }
-
-    /* New thesis content styles */
-    .content {
-      min-width: 0;
-    }
-
-    .project-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: var(--blue-soft);
-      color: #1e40af;
-      border: 1px solid #dbeafe;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 18px;
-    }
-
-    .content h1 {
-      font-size: 46px;
-      line-height: 1.08;
-      margin: 0 0 12px;
-      font-weight: 600;
-      letter-spacing: -0.05em;
-      color: var(--text);
-    }
-
-    .subtitle {
-      margin: 0 0 12px;
-      font-size: 19px;
-      line-height: 1.55;
-      color: #4b5563;
-      font-style: italic;
-    }
-
-    .project-meta {
-      margin: 0 0 26px;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.8;
-    }
-
-    .top-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin: 26px 0 40px;
-    }
-
-    .section {
-      margin-bottom: 38px;
-    }
-
-    .section h2 {
-      position: relative;
-      font-size: 24px;
-      margin: 0 0 16px;
-      padding-bottom: 8px;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      color: var(--text);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .section h2::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      bottom: -1px;
-      width: 58px;
-      height: 2px;
-      background: var(--blue);
-      border-radius: 999px;
-    }
-
-    .section p {
-      margin: 0 0 14px;
-      color: #374151;
-      font-size: 16px;
-      line-height: 1.8;
-      text-align: justify;
-      text-justify: inter-word;
-    }
-
-    .clean {
-      margin: 0;
-      padding-left: 20px;
-      color: #374151;
-      line-height: 1.8;
-      font-size: 16px;
-    }
-
-    .clean li {
-      margin-bottom: 8px;
-    }
-
-    .figure-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-      margin: 22px 0 8px;
-    }
-
-    .figure-card {
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      overflow: hidden;
-      background: #fff;
-      box-shadow: 0 10px 28px -20px rgba(31, 41, 55, 0.35);
-    }
-
-    .figure-card img {
-      width: 100%;
-      height: auto;
-      display: block;
-      background: var(--soft);
-    }
-
-    .figure-caption {
-      padding: 12px 14px;
-      color: #4b5563;
-      font-size: 13px;
-      line-height: 1.6;
-      border-top: 1px solid var(--line);
-      background: #fff;
-    }
-
-    .figure-caption strong {
-      color: var(--text);
-    }
-
-    .wide-figure {
-      margin: 24px 0;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      overflow: hidden;
-      background: #fff;
-      box-shadow: 0 10px 28px -20px rgba(31, 41, 55, 0.35);
-    }
-
-    .wide-figure-images {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0;
-      align-items: center;
-      background: var(--soft);
-    }
-
-    .wide-figure-images img {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    .wide-figure .figure-caption {
-      text-align: center;
-    }
-
-    .methods {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 14px;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: var(--blue-soft);
-      color: #1e40af;
-      border: 1px solid #dbeafe;
-      font-size: 13px;
-      font-weight: 500;
-      white-space: nowrap;
-    }
-
-    .footer {
-      margin-top: 56px;
-      padding-top: 18px;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    @media (max-width: 920px) {
-      .topbar {
-        margin-bottom: 34px;
-      }
-
-      .hero {
-        grid-template-columns: 1fr;
-        gap: 34px;
-      }
-
-      .profile {
-        position: static;
-        text-align: center;
-      }
-
-      .avatar {
-        margin: 0 auto 24px;
-      }
-
-      .meta {
-        width: fit-content;
-        margin: 18px auto 22px;
-        text-align: left;
-      }
-
-      .actions {
-        justify-content: center;
-      }
-
-      .content h1 {
-        font-size: 40px;
-      }
-
-      .figure-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 560px) {
-      .page {
-        width: min(var(--max), calc(100% - 28px));
-      }
-
-      .topbar {
-        align-items: flex-start;
-      }
-
-      .brand {
-        font-size: 20px;
-      }
-
-      .topbar .small {
-        font-size: 13px;
-        text-align: right;
-      }
-
-      .name {
-        font-size: 32px;
-      }
-
-      .avatar {
-        width: 180px;
-        height: 180px;
-      }
-
-      .title {
-        font-size: 16px;
-      }
-
-      .content h1 {
-        font-size: 32px;
-        letter-spacing: -0.04em;
-      }
-
-      .subtitle {
-        font-size: 16px;
-      }
-
-      .project-meta {
-        font-size: 13px;
-      }
-
-      .section h2 {
-        font-size: 22px;
-      }
-
-      .section p,
-      .clean {
-        font-size: 15px;
-        text-align: left;
-      }
-
-      .top-actions {
-        flex-direction: column;
-      }
-
-      .top-actions .btn {
-        width: 100%;
-      }
-
-      .wide-figure-images {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
-
-  <link rel="icon" type="image/png" href="/favicon.ico">
+  }
+}
+  </script>
 </head>
-
 <body>
-  <div class="page">
-    <header class="topbar">
-      <a class="brand" href="index.html">Reza Talaneh</a>
-      <div class="small">Mechanical Engineer</div>
-    </header>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <main class="hero">
-      <aside class="profile">
-        <img class="avatar" src="profile.png" alt="Reza Talaneh profile photo" />
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a class="brand" href="index.html">Reza Talaneh</a>
+        <span class="brand-sep" aria-hidden="true">|</span>
+        <span class="brand-role">Engineering Manager &amp; Mechanical Engineer</span>
+      </div>
+      <a class="nav-back" href="index.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to Home</a>
+    </div>
+  </header>
 
-        <h2 class="name">REZA TALANEH</h2>
-        <p class="title">Mechanical Engineer</p>
-
-        <div class="meta">
-          <div><i class="fa-solid fa-location-dot"></i> Mazandaran, Iran</div>
-          <div><i class="fa-solid fa-envelope"></i> <a href="mailto:rezatalaneh@gmail.com">rezatalaneh@gmail.com</a></div>
-          <div><i class="fa-solid fa-phone"></i> <a href="tel:+989117440089">+989117440089</a></div>
-          <div><i class="fa-brands fa-linkedin"></i> <a href="https://linkedin.com/in/reza-talaneh" target="_blank" rel="noreferrer">linkedin.com/in/reza-talaneh</a></div>
-          <div><i class="fa-solid fa-briefcase"></i> <a href="https://talaneh.pages.dev/" target="_blank" rel="noreferrer">Portfolio</a></div>
+  <main class="page" id="main-content">
+    <div class="layout">
+      <aside class="sidebar" aria-label="Profile information">
+        <div class="avatar-wrap">
+          <img class="avatar" src="profile.png" alt="Reza Talaneh profile photo" width="204" height="204" />
         </div>
 
-        <div class="actions">
-          <a class="btn primary" href="Talaneh-CV.pdf" target="_blank" rel="noopener noreferrer">
-            <i class="fa-solid fa-download"></i>
+        <div class="profile-head">
+          <p class="name">Reza Talaneh</p>
+          <p class="profile-title">Engineering Manager &amp; Mechanical Engineer</p>
+        </div>
+
+        <hr class="profile-divider" />
+
+        <ul class="contact-list">
+          <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>Mazandaran, Iran</span></li>
+          <li><i class="fa-solid fa-envelope" aria-hidden="true"></i><a href="mailto:rezatalaneh@gmail.com">rezatalaneh@gmail.com</a></li>
+          <li><i class="fa-solid fa-phone" aria-hidden="true"></i><a href="tel:+989117440089">+989117440089</a></li>
+          <li><i class="fa-brands fa-linkedin" aria-hidden="true"></i><a href="https://linkedin.com/in/reza-talaneh" target="_blank" rel="noopener noreferrer">linkedin.com/in/reza-talaneh</a></li>
+          <li><i class="fa-solid fa-briefcase" aria-hidden="true"></i><a href="https://talaneh.pages.dev/" target="_blank" rel="noopener noreferrer">Portfolio</a></li>
+        </ul>
+
+        <div class="sidebar-actions">
+          <a class="btn primary full" href="Talaneh-CV.pdf" target="_blank" rel="noopener noreferrer">
+            <i class="fa-solid fa-download" aria-hidden="true"></i>
             Download CV PDF
           </a>
         </div>
       </aside>
 
-      <section class="content">
-        <div class="project-label">
-          B.Sc. Thesis Project
-        </div>
+      <article class="content">
+        <span class="thesis-eyebrow">B.Sc. Thesis Project</span>
 
-        <h1>Time-Dependent Bending Response of a Composite Sandwich Beam with a Viscoelastic Core</h1>
+        <h1 class="thesis-heading">Time-Dependent Bending Response of a Composite Sandwich Beam with a Viscoelastic Core</h1>
 
-        <p class="subtitle">
+        <p class="thesis-subtitle">
           Finite Element Study of Creep Behavior under Sustained Loading Using ANSYS
         </p>
 
-        <p class="project-meta">
-          Reza Talaneh &nbsp;|&nbsp; B.Sc. Thesis, Summer 2013  &nbsp;|&nbsp;
-          Babol Noshirvani University of Technology<br>
+        <p class="thesis-meta">
+          Reza Talaneh &nbsp;|&nbsp; B.Sc. Thesis, Summer 2013 &nbsp;|&nbsp; Babol Noshirvani University of Technology<br />
           Supervisor: Prof. R. A. Alashti
         </p>
 
-        <div class="top-actions">
+        <div class="thesis-actions">
           <a class="btn primary" href="Creep-Sandwich-Beams-Thesis.pdf" target="_blank" rel="noopener noreferrer">
-            <i class="fa-solid fa-file-arrow-down"></i>
+            <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>
             Download Full Thesis Report (fa)
           </a>
-
           <a class="btn" href="index.html">
-            <i class="fa-solid fa-arrow-left"></i>
+            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
             Back to Home
           </a>
         </div>
 
-        <div class="section">
-          <h2>Overview</h2>
-          <p>
+        <section class="section">
+          <h2 class="section-heading">Overview</h2>
+          <p class="prose">
             Sandwich beams, consisting of thin, stiff skins bonded to a lightweight core, are widely used in aerospace, marine, and automotive structures. Because polymer-based cores can exhibit time-dependent (viscoelastic) behavior, this project studied the bending response of a sandwich beam with orthotropic graphite-epoxy skins and a viscoelastic polymer core under sustained loading, using the finite element software ANSYS.
           </p>
-        </div>
+        </section>
 
-        <div class="section">
-          <h2>Approach</h2>
-          <ul class="clean">
-            <li>
-              Modeled the skins and core with 3D SOLID186 elements, assigning orthotropic elastic properties to the skins and an implicit Modified Time Hardening creep law to the core.
-            </li>
-            <li>
-              Solved the problem in two steps: an initial static response, followed by a long-duration creep analysis under sustained end loading (500 N and 1000 N), tracking displacement and strain over time.
-            </li>
-            <li>
-              Reached this formulation after testing and ruling out several earlier element combinations (SHELL, and combined SHELL/PLANE/SOLID models), which failed to correctly transfer strain between the skins and the core.
-            </li>
+        <section class="section">
+          <h2 class="section-heading">Approach</h2>
+          <ul class="academic-list">
+            <li>Modeled the skins and core with 3D SOLID186 elements, assigning orthotropic elastic properties to the skins and an implicit Modified Time Hardening creep law to the core.</li>
+            <li>Solved the problem in two steps: an initial static response, followed by a long-duration creep analysis under sustained end loading (500 N and 1000 N), tracking displacement and strain over time.</li>
+            <li>Reached this formulation after testing and ruling out several earlier element combinations (SHELL, and combined SHELL/PLANE/SOLID models), which failed to correctly transfer strain between the skins and the core.</li>
           </ul>
 
-          <figure class="wide-figure">
-            <div class="wide-figure-images">
-              <img src="images/image10.png" alt="longitudinal creep strain at the end node">
-              <img src="images/image11.png" alt="Deformed sandwich beam">
+          <figure class="figure-plate">
+            <div class="figure-pair">
+              <div class="figure-slot">
+                <img src="images/image10.png" alt="longitudinal creep strain at the end node" loading="lazy" />
+              </div>
+              <div class="figure-slot dark-plot">
+                <img src="images/image11.png" alt="Deformed sandwich beam" loading="lazy" />
+              </div>
             </div>
             <figcaption class="figure-caption">
               <strong>Fig. 1.</strong> Deformed sandwich beam (right) and longitudinal creep strain at the end node as a function of the logarithm of time (left).
             </figcaption>
           </figure>
-          
-        </div>
+        </section>
 
-        <div class="section">
-          <h2>Result</h2>
-          <p>
+        <section class="section">
+          <h2 class="section-heading">Result</h2>
+          <p class="prose">
             Under sustained loading, both the tip displacement and the creep strain at the free end increased with time, consistent with the expected viscoelastic creep behavior of the polymer core. Results were recorded for load levels of 500 N and 1000 N over time scales spanning from near-instantaneous loading to long-term sustained loading.
           </p>
+        </section>
 
-
-        </div>
-
-
-        <div class="section">
-          <h2>Methods &amp; Tools</h2>
-          <div class="methods">
-            <span class="badge">ANSYS (SOLID186, implicit creep formulation)</span>
-            <span class="badge">Orthotropic composite material modeling</span>
-            <span class="badge">Viscoelastic (creep) analysis</span>
-            <span class="badge">Finite Element Analysis</span>
+        <section class="section">
+          <h2 class="section-heading">Methods &amp; Tools</h2>
+          <div class="skills-list">
+            <span class="skill-tag">ANSYS (SOLID186, implicit creep formulation)</span>
+            <span class="skill-tag">Orthotropic composite material modeling</span>
+            <span class="skill-tag">Viscoelastic (creep) analysis</span>
+            <span class="skill-tag">Finite Element Analysis</span>
           </div>
-        </div>
+        </section>
 
-        <div class="footer">
+        <footer class="footer">
           © Reza Talaneh. Hosted on GitHub Pages.
-        </div>
-      </section>
-    </main>
-  </div>
+        </footer>
+      </article>
+    </div>
+  </main>
 </body>
 </html>
